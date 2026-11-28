@@ -89,24 +89,28 @@ export function elapsedSecondsSince(startIso: string | null | undefined, nowMs: 
   return Math.max(0, Math.floor((nowMs - startMs) / 1000));
 }
 
+/** Splits seconds into whole h/m/s; non-finite or negative input is treated as 0. */
+function splitDuration(seconds: number): { h: number; m: number; s: number } {
+  const safe = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+  return {
+    h: Math.floor(safe / 3600),
+    m: Math.floor((safe % 3600) / 60),
+    s: safe % 60,
+  };
+}
+
 /** Formats a number of seconds as "HH:MM:SS". */
 export function formatDuration(seconds: number): string {
-  const safe = Math.max(0, Math.floor(seconds));
-  const h = Math.floor(safe / 3600);
-  const m = Math.floor((safe % 3600) / 60);
-  const s = safe % 60;
+  const { h, m, s } = splitDuration(seconds);
   return [h, m, s].map(pad2).join(':');
 }
 
-/** Spoken form of a duration for screen readers ("1 hour, 5 minutes, 3 seconds"). */
+/** Spoken form of a duration for screen readers ("1 hour, 5 minutes, 3 seconds"). Zero units are omitted. */
 export function formatDurationForAccessibility(seconds: number): string {
-  const safe = Math.max(0, Math.floor(seconds));
-  const h = Math.floor(safe / 3600);
-  const m = Math.floor((safe % 3600) / 60);
-  const s = safe % 60;
+  const { h, m, s } = splitDuration(seconds);
   const parts: string[] = [];
   if (h > 0) parts.push(`${h} ${h === 1 ? 'hour' : 'hours'}`);
   if (m > 0) parts.push(`${m} ${m === 1 ? 'minute' : 'minutes'}`);
-  parts.push(`${s} ${s === 1 ? 'second' : 'seconds'}`);
+  if (s > 0 || parts.length === 0) parts.push(`${s} ${s === 1 ? 'second' : 'seconds'}`);
   return parts.join(', ');
 }
