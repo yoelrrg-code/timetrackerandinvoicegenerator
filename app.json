@@ -1,16 +1,28 @@
 {
   "expo": {
-    "name": "TimeTrackerAndInvoiceGenerator",
-    "slug": "TimeTrackerAndInvoiceGenerator",
+    "name": "Work Time Tracker",
+    "slug": "work-time-tracker",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "timetrackerandinvoicegenerator",
+    "scheme": "worktimetracker",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "com.worktimetracker.app",
+      "icon": "./assets/expo.icon",
+      "infoPlist": {
+        "CFBundleURLTypes": [
+          {
+            "CFBundleURLSchemes": [
+              "com.googleusercontent.apps.640167529302-eg248nkfjcmptu89l46c3cu77efo39gk",
+              "worktimetracker"
+            ]
+          }
+        ]
+      }
     },
     "android": {
+      "package": "com.worktimetracker.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -32,11 +44,20 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-secure-store",
+      "@react-native-community/datetimepicker",
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "86981203-6fc7-4997-9752-c7620f897e31"
+      }
     }
   }
 }
