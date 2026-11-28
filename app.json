@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "worktimetracker",
+    "scheme": ["worktimetracker", "com.worktimetracker.app"],
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.worktimetracker.app",

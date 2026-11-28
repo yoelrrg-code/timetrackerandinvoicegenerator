@@ -8,7 +8,6 @@ import React, {
   useCallback,
   type PropsWithChildren,
 } from 'react';
-import * as AuthSession from 'expo-auth-session';
 import * as Google from 'expo-auth-session/providers/google';
 import * as WebBrowser from 'expo-web-browser';
 import {
@@ -94,7 +93,8 @@ export function AuthProvider({ children }: PropsWithChildren) {
     androidClientId: process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID,
     iosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
     webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
-    redirectUri: AuthSession.makeRedirectUri(),
+    // No redirectUri override: the provider defaults to `<applicationId>:/oauthredirect`
+    // on native, the only form Google accepts for Android/iOS clients.
   });
 
   const resetSession = useCallback(() => {
