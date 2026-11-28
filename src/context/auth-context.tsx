@@ -23,6 +23,7 @@ import {
 } from '@/services/auth';
 import {
   ApiError,
+  getMe,
   getWorkspaces,
   configureApiAuth,
   setOnSessionExpired,
@@ -136,9 +137,11 @@ export function AuthProvider({ children }: PropsWithChildren) {
         return;
       }
 
-      // Workspaces tell us the user identity
-      await loadWorkspaces();
-      if (!isStale()) setStatus('authenticated');
+      // The stored tokens don't carry the profile, so fetch it alongside the workspaces.
+      const [me] = await Promise.all([getMe(), loadWorkspaces()]);
+      if (isStale()) return;
+      if (me) setUser(me);
+      setStatus('authenticated');
     } catch (err) {
       if (isStale()) return;
       if (err instanceof ApiError && err.status === 401) {

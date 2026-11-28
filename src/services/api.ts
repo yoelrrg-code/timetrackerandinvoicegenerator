@@ -181,6 +181,24 @@ export function getWorkspaces(): Promise<Workspace[]> {
   return apiFetch('/workspaces').then((r) => handleResponse<Workspace[]>(r));
 }
 
+export interface CurrentUser {
+  id: string;
+  name: string | null;
+  email: string;
+  image: string | null;
+}
+
+/**
+ * Fetches the signed-in user. Resolves to null when the backend does not
+ * expose /me yet (404), so older deployments keep working.
+ */
+export async function getMe(): Promise<CurrentUser | null> {
+  const res = await apiFetch('/me');
+  if (res.status === 404) return null;
+  const data = await handleResponse<{ user: CurrentUser }>(res);
+  return data.user;
+}
+
 // ─── Projects ────────────────────────────────────────────────────────────────
 
 export interface Project {
