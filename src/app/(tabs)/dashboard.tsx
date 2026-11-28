@@ -419,7 +419,20 @@ export default function DashboardScreen() {
             <EmptyState iconName="bar-chart-outline" title="No time entries recorded" description="Start tracking time in the Timer tab to see your reports here." />
           ) : (
             <>
-              {/* Bento Grid Top KPIs */}
+              {/* Primary KPI: billable money gets the full width and the largest type. */}
+              <Card style={styles.heroCard}>
+                <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.heroIconWrapper, { backgroundColor: theme.success + '22' }]}>
+                  <Ionicons name="cash" size={26} color={theme.success} />
+                </View>
+                <View style={styles.heroBody}>
+                  <ThemedText style={[styles.kpiLabel, { color: theme.mutedForeground }]}>
+                    Billable Amount
+                  </ThemedText>
+                  <KpiAmount formatted={totalBillable} color={theme.success} style={styles.heroValue} />
+                </View>
+              </Card>
+
+              {/* Secondary KPIs, side by side */}
               <View style={styles.bentoRow}>
                 <Card style={styles.bentoCard}>
                   <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.kpiIconWrapper, { backgroundColor: theme.accent + '22' }]}>
@@ -435,16 +448,6 @@ export default function DashboardScreen() {
                   </ThemedText>
                   <ThemedText style={[styles.kpiLabel, { color: theme.mutedForeground }]}>
                     Total Worked
-                  </ThemedText>
-                </Card>
-
-                <Card style={styles.bentoCard}>
-                  <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.kpiIconWrapper, { backgroundColor: theme.success + '22' }]}>
-                    <Ionicons name="cash" size={20} color={theme.success} />
-                  </View>
-                  <KpiAmount formatted={totalBillable} color={theme.success} style={styles.kpiValue} />
-                  <ThemedText style={[styles.kpiLabel, { color: theme.mutedForeground }]}>
-                    Billable Amount
                   </ThemedText>
                 </Card>
 
@@ -671,8 +674,11 @@ const styles = StyleSheet.create({
   headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Spacing.one },
   header: { fontSize: FontSize.title2, lineHeight: 30, flexShrink: 1 },
   bentoRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
-  // Two KPI cards per row on phones; the third wraps and takes the full width.
-  bentoCard: { flexGrow: 1, flexBasis: 150, alignItems: 'flex-start', gap: 6, padding: Spacing.three },
+  heroCard: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, padding: Spacing.three },
+  heroIconWrapper: { width: 48, height: 48, borderRadius: Radius.lg, alignItems: 'center', justifyContent: 'center' },
+  heroBody: { flex: 1, gap: 2 },
+  heroValue: { fontSize: FontSize.title1, lineHeight: 32, fontWeight: FontWeight.bold, letterSpacing: -0.5 },
+  bentoCard: { flex: 1, alignItems: 'flex-start', gap: 6, padding: Spacing.three },
   kpiIconWrapper: { width: 36, height: 36, borderRadius: Radius.lg, alignItems: 'center', justifyContent: 'center' },
   kpiValue: { fontSize: FontSize.title3, fontWeight: FontWeight.bold, letterSpacing: -0.5 },
   kpiLabel: { fontSize: FontSize.caption, fontWeight: FontWeight.medium },
