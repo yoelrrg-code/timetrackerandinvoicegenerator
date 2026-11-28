@@ -30,6 +30,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Sheet } from '@/components/ui/sheet';
 import { useToast } from '@/components/ui/toast';
 import { ThemedText } from '@/components/themed-text';
+import { KpiAmount } from '@/components/ui/kpi-amount';
 import { ThemedView } from '@/components/themed-view';
 import {
   FontSize,
@@ -424,7 +425,12 @@ export default function DashboardScreen() {
                   <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.kpiIconWrapper, { backgroundColor: theme.accent + '22' }]}>
                     <Ionicons name="time" size={20} color={theme.accent} />
                   </View>
-                  <ThemedText style={[styles.kpiValue, { color: theme.text }]}>
+                  <ThemedText
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.6}
+                    style={[styles.kpiValue, { color: theme.text }]}
+                  >
                     {totalWorkedHours.toFixed(1)}h
                   </ThemedText>
                   <ThemedText style={[styles.kpiLabel, { color: theme.mutedForeground }]}>
@@ -436,9 +442,7 @@ export default function DashboardScreen() {
                   <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.kpiIconWrapper, { backgroundColor: theme.success + '22' }]}>
                     <Ionicons name="cash" size={20} color={theme.success} />
                   </View>
-                  <ThemedText style={[styles.kpiValue, { color: theme.success }]}>
-                    {stackTotals(totalBillable)}
-                  </ThemedText>
+                  <KpiAmount formatted={totalBillable} color={theme.success} style={styles.kpiValue} />
                   <ThemedText style={[styles.kpiLabel, { color: theme.mutedForeground }]}>
                     Billable Amount
                   </ThemedText>
@@ -448,9 +452,7 @@ export default function DashboardScreen() {
                   <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.kpiIconWrapper, { backgroundColor: theme.warning + '22' }]}>
                     <Ionicons name="checkmark-circle" size={20} color={theme.warning} />
                   </View>
-                  <ThemedText style={[styles.kpiValue, { color: theme.warning }]}>
-                    {stackTotals(paidInvoicesTotal)}
-                  </ThemedText>
+                  <KpiAmount formatted={paidInvoicesTotal} color={theme.warning} style={styles.kpiValue} />
                   <ThemedText style={[styles.kpiLabel, { color: theme.mutedForeground }]}>
                     Paid Invoices
                   </ThemedText>
@@ -662,11 +664,6 @@ const DATE_PRESETS: { id: DatePreset; label: string }[] = [
   { id: 'year', label: 'This Year' },
 ];
 
-/** Shows one currency total per line in the KPI cards. */
-function stackTotals(formatted: string): string {
-  return formatted.split(' · ').join('\n');
-}
-
 const styles = StyleSheet.create({
   container: { flex: 1 },
   safe: { flex: 1 },
@@ -674,7 +671,8 @@ const styles = StyleSheet.create({
   headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Spacing.one },
   header: { fontSize: FontSize.title2, lineHeight: 30, flexShrink: 1 },
   bentoRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
-  bentoCard: { flexGrow: 1, flexBasis: 96, alignItems: 'flex-start', gap: 6, padding: Spacing.three },
+  // Two KPI cards per row on phones; the third wraps and takes the full width.
+  bentoCard: { flexGrow: 1, flexBasis: 150, alignItems: 'flex-start', gap: 6, padding: Spacing.three },
   kpiIconWrapper: { width: 36, height: 36, borderRadius: Radius.lg, alignItems: 'center', justifyContent: 'center' },
   kpiValue: { fontSize: FontSize.title3, fontWeight: FontWeight.bold, letterSpacing: -0.5 },
   kpiLabel: { fontSize: FontSize.caption, fontWeight: FontWeight.medium },

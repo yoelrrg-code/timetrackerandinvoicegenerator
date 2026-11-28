@@ -55,6 +55,7 @@ import { DatePicker } from '@/components/ui/date-picker';
 import { Sheet } from '@/components/ui/sheet';
 import { useToast } from '@/components/ui/toast';
 import { ThemedText } from '@/components/themed-text';
+import { KpiAmount } from '@/components/ui/kpi-amount';
 import { ThemedView } from '@/components/themed-view';
 import {
   FontSize,
@@ -578,18 +579,14 @@ export default function InvoicesScreen() {
       {/* Top KPIs. Multi-currency totals stack one currency per line. */}
       <View style={styles.kpiRow}>
         <Card style={styles.kpiCard} accessible accessibilityLabel={`Paid invoices: ${paidTotal}`}>
-          <ThemedText style={[styles.kpiValue, { color: theme.success }]}>
-            {stackTotals(paidTotal)}
-          </ThemedText>
+          <KpiAmount formatted={paidTotal} color={theme.success} style={styles.kpiValue} />
           <ThemedText style={[styles.kpiLabel, { color: theme.mutedForeground }]}>
             Paid Invoices
           </ThemedText>
         </Card>
 
         <Card style={styles.kpiCard} accessible accessibilityLabel={`Sent or pending: ${pendingTotal}`}>
-          <ThemedText style={[styles.kpiValue, { color: theme.warning }]}>
-            {stackTotals(pendingTotal)}
-          </ThemedText>
+          <KpiAmount formatted={pendingTotal} color={theme.warning} style={styles.kpiValue} />
           <ThemedText style={[styles.kpiLabel, { color: theme.mutedForeground }]}>
             Sent / Pending
           </ThemedText>
@@ -840,10 +837,6 @@ export default function InvoicesScreen() {
   );
 }
 
-/** Shows one currency total per line in the KPI cards. */
-function stackTotals(formatted: string): string {
-  return formatted.split(' · ').join('\n');
-}
 
 interface CardActionProps {
   icon: keyof typeof Ionicons.glyphMap;
@@ -974,7 +967,8 @@ const styles = StyleSheet.create({
   headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Spacing.one },
   header: { fontSize: FontSize.title2 },
   kpiRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
-  kpiCard: { flexGrow: 1, flexBasis: 96, alignItems: 'flex-start', gap: Spacing.one, padding: Spacing.three },
+  // Two KPI cards per row on phones; the third wraps and takes the full width.
+  kpiCard: { flexGrow: 1, flexBasis: 150, alignItems: 'flex-start', gap: Spacing.one, padding: Spacing.three },
   kpiValue: { fontSize: FontSize.headline, fontWeight: FontWeight.bold },
   kpiLabel: { fontSize: FontSize.caption, fontWeight: FontWeight.medium },
   invoiceCard: { gap: Spacing.two },

@@ -910,7 +910,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   clockCard: { alignItems: 'stretch', gap: Spacing.two },
-  clock: { fontSize: 48, marginBottom: 30, fontWeight: '200', fontVariant: ['tabular-nums'], letterSpacing: 2, textAlign: 'center', marginVertical: Spacing.one },
+  // Hairline weights (<= 300) lose the top and bottom strokes of digits on Android at this size.
+  clock: { fontSize: 48, lineHeight: 56, fontWeight: FontWeight.medium, fontVariant: ['tabular-nums'], letterSpacing: 1, textAlign: 'center', marginVertical: Spacing.three },
   input: {
     minHeight: MinTouchTarget,
     borderWidth: 1,
