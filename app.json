@@ -5,7 +5,10 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": ["worktimetracker", "com.worktimetracker.app"],
+    "scheme": [
+      "worktimetracker",
+      "com.worktimetracker.app"
+    ],
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.worktimetracker.app",
@@ -58,6 +61,12 @@
       "eas": {
         "projectId": "86981203-6fc7-4997-9752-c7620f897e31"
       }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/86981203-6fc7-4997-9752-c7620f897e31"
     }
   }
 }
